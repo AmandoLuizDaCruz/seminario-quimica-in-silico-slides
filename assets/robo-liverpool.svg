@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280" role="img" aria-label="Fluxo operacional do Robô-Químico da Universidade de Liverpool">
+  <rect width="680" height="280" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="340" y="34" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="16" font-weight="700" fill="#0f172a">CICLO AUTONOMIZADO DO ROBÔ-QUÍMICO (UNIVERSIDADE DE LIVERPOOL — NATURE, 2020)</text>
+  <!-- 5 Station Boxes -->
+  <g font-family="Tahoma, sans-serif">
+    <!-- Step 1 -->
+    <rect x="20" y="62" width="114" height="122" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="77" y="92" text-anchor="middle" font-size="22">⚖️</text>
+    <text x="77" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Pesagem</text>
+    <text x="77" y="138" text-anchor="middle" font-size="11" fill="#475569">Adiciona sólidos</text>
+    <text x="77" y="154" text-anchor="middle" font-size="11" fill="#475569">e líquidos (16 fr.)</text>
+    <!-- Step 2 -->
+    <rect x="154" y="62" width="114" height="122" rx="14" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+    <text x="211" y="92" text-anchor="middle" font-size="22">🫧</text>
+    <text x="211" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Purga</text>
+    <text x="211" y="138" text-anchor="middle" font-size="11" fill="#475569">Atmosfera inerte</text>
+    <text x="211" y="154" text-anchor="middle" font-size="11" fill="#475569">&amp; Sonificação</text>
+    <!-- Step 3 -->
+    <rect x="288" y="62" width="114" height="122" rx="14" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+    <text x="345" y="92" text-anchor="middle" font-size="22">🟣</text>
+    <text x="345" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">3. Fotocatálise</text>
+    <text x="345" y="138" text-anchor="middle" font-size="11" fill="#4338ca">Radiação UV</text>
+    <text x="345" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">Opera no escuro!</text>
+    <!-- Step 4 -->
+    <rect x="422" y="62" width="114" height="122" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="479" y="92" text-anchor="middle" font-size="22">📊</text>
+    <text x="479" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Análise</text>
+    <text x="479" y="138" text-anchor="middle" font-size="11" fill="#475569">Cromatografia &amp;</text>
+    <text x="479" y="154" text-anchor="middle" font-size="11" fill="#475569">coleta alíquotas</text>
+    <!-- Step 5 -->
+    <rect x="556" y="62" width="104" height="122" rx="14" fill="#ecfdf5" stroke="#15803d" stroke-width="2.5"/>
+    <text x="608" y="92" text-anchor="middle" font-size="22">🧠</text>
+    <text x="608" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">5. IA Aprende</text>
+    <text x="608" y="138" text-anchor="middle" font-size="11" fill="#15803d">Multivariada</text>
+    <text x="608" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">22 exp → Ideal!</text>
+  </g>
+  <!-- Arrows between boxes -->
+  <g stroke="#64748b" stroke-width="2.5" fill="#64748b">
+    <line x1="134" y1="122" x2="148" y2="122"/><polygon points="146,117 154,122 146,127"/>
+    <line x1="268" y1="122" x2="282" y2="122"/><polygon points="280,117 288,122 280,127"/>
+    <line x1="402" y1="122" x2="416" y2="122"/><polygon points="414,117 422,122 414,127"/>
+    <line x1="536" y1="122" x2="550" y2="122"/><polygon points="548,117 556,122 548,127"/>
+  </g>
+  <!-- Bottom KPI Bar -->
+  <rect x="20" y="204" width="640" height="54" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <g font-family="Tahoma, sans-serif" font-size="13" font-weight="700">
+    <text x="108" y="236" text-anchor="middle" fill="#0e7490">⏱️ ~21 horas / dia</text>
+    <text x="274" y="236" text-anchor="middle" fill="#15803d">🧪 100 experimentos / dia</text>
+    <text x="444" y="236" text-anchor="middle" fill="#4338ca">🎯 22 ensaios → otimização</text>
+    <text x="588" y="236" text-anchor="middle" fill="#b45309">👨‍💻 Químico = programador</text>
+  </g>
+</svg>

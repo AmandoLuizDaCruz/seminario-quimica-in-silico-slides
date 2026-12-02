@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetor — Haverá Espaço para o Humano na Era da Química In Silico? (IFSULDEMINAS)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="projector-body">
+  <div class="bg-grid-overlay"></div>
+
+  <!-- ========================================================================
+       TOP MANDATORY 7-DESCRIPTOR PROGRESS RIBBON (Professor Rule i)
+       ======================================================================== -->
+  <header class="projector-section-ribbon" id="sectionRibbon">
+    <div class="ribbon-brand">
+      <img src="assets/app-icon.svg" alt="Ícone Química In Silico" />
+      <span>QUÍMICA TEÓRICA • IFSULDEMINAS</span>
+    </div>
+    <div class="ribbon-steps" id="ribbonStepsContainer"></div>
+    <span class="ribbon-slide-counter" id="ribbonSlideCounter">SLIDE 01 / 20</span>
+    <div class="ribbon-progress-bar" id="ribbonProgressBar" style="width: 5%;"></div>
+  </header>
+
+  <!-- Auto-Hiding Fullscreen Button -->
+  <button class="projector-fs-pill" id="projectorFsBtn" title="Colocar Projetor em Tela Cheia (F11)">
+    ⛶ Tela Cheia no Projetor
+  </button>
+
+  <!-- ========================================================================
+       RIGHT-CORNER DISCREET PRESENTER HUD (Light-Mode Smart Timers + Tips)
+       ======================================================================== -->
+  <aside class="projector-right-hud" id="projectorRightHud">
+    <div class="projector-dual-timers">
+      <div class="proj-timer-box state-green" id="projGeneralTimerBox">
+        <span class="pt-label">GERAL ↗</span>
+        <span class="pt-time" id="projGeneralTime">00:00</span>
+      </div>
+      <div class="proj-timer-box state-green" id="projSpeakerTimerBox">
+        <span class="pt-label" id="projSpeakerLabel">GABRIEL ↘</span>
+        <span class="pt-time" id="projSpeakerTime">07:00</span>
+      </div>
+    </div>
+
+    <div class="projector-tips-card" id="projTipsCard">
+      <div class="proj-tips-header">
+        <span id="projTipsNodeTitle">💡 S01 • Capa Oficial</span>
+        <span id="projPredTotal">Prev ~14:00</span>
+      </div>
+      <ul class="proj-tips-list" id="projTipsList"></ul>
+      <div class="proj-pacing-cue" id="projPacingCue">🟢 Aguardando confirmação de início</div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       REMOTE STANDBY OVERLAY (Triggered from Android App)
+       ======================================================================== -->
+  <div class="standby-overlay" id="standbyOverlay">
+    <img class="if-logo" src="assets/logo-ifsuldeminas.svg" alt="IFSULDEMINAS Campus Poços de Caldas" />
+    <span class="standby-badge">BACHARELADO EM ENGENHARIA DA COMPUTAÇÃO • QUÍMICA TEÓRICA</span>
+    <h1 class="standby-title">Haverá Espaço para o Humano na Era da Química <em>In Silico</em>?</h1>
+    <p class="standby-sub">Amando Luiz da Cruz &amp; Gabriel De Mello • Aguardando início da apresentação</p>
+  </div>
+
+  <!-- ========================================================================
+       MAIN 20-SLIDE STAGE (100% LIGHT MODE — FONT: TAHOMA)
+       ======================================================================== -->
+  <main class="deck-stage projector-stage" id="deckStage">
+
+    <!-- ==================== SLIDE 01: CAPA OFICIAL ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="slide-inner cover-slide-inner" data-modal-id="s1-ficha">
+        <div class="cover-top-row">
+          <div class="cover-logo-box">
+            <img src="assets/logo-ifsuldeminas.svg" alt="IFSULDEMINAS Campus Poços de Caldas" />
+          </div>
+          <div class="cover-institution-headings">
+            <div class="cover-course-line">Bacharelado</div>
+            <div class="cover-course-line">Engenharia da Computação</div>
+            <div class="cover-discipline-pill">Química Teórica — Seminário de Artigo Científico</div>
+          </div>
+        </div>
+
+        <div class="cover-center-hero">
+          <div>
+            <span class="card-badge" style="margin-bottom: 10px;">QUÍMICA NOVA • VOL. 46, Nº 10 (2023) • UFRGS</span>
+            <h1 class="cover-article-title">Haverá Espaço para o Humano na Era da Química <em>In Silico</em>?</h1>
+            <p class="cover-article-meta">
+              <strong>Autores do artigo:</strong> Jorge G. de Candido e Rochele de Q. Loguercio<br>
+              <strong>Eixos:</strong> Indústria 4.0 • Inteligência Artificial • Biopolítica • Educação em Ciências
+            </p>
+          </div>
+          <div style="display:flex; justify-content:center;">
+            <img src="assets/molecule-silicon-hero.svg" alt="Química In Silico" style="width:100%; max-width:500px; border-radius:16px;" />
+          </div>
+        </div>
+
+        <div class="cover-bottom-row">
+          <span class="tech-chip highlight">📄 20 Slides • Fonte Tahoma • Descritores Oficiais</span>
+          <div class="cover-members-box">
+            <div class="cover-members-label">Integrantes do Grupo</div>
+            <div class="cover-members-names">Amando Luiz da Cruz &nbsp;•&nbsp; Gabriel De Mello</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: INTRODUÇÃO ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">INTRODUÇÃO DO ASSUNTO</span> • SLIDE 02 / 20 • GABRIEL</span>
+            <h1 class="slide-title">A Inteligência Artificial na Química e na Sociedade</h1>
+            <p class="slide-subtitle">Do ponto de dispersão da IUPAC às possibilidades de uma vida <em>in silico</em></p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" data-modal-id="s2-dispersao" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">PONTO DE DISPERSÃO</span></div>
+            <h2 class="card-title">Publicação da IUPAC</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">“Top 10 Tecnologias Emergentes na Química”</span> (2019–2020)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Evidencia a entrada formal da <span class="rel-badge">IA na Química</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Dispara a revisão sobre tecnologias atuais e o lugar do humano</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">TRANSVERSALIDADE</span></div>
+            <h2 class="card-title">Espaços do Saber Atingidos</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Química &amp; Indústria:</span> automação e síntese assistida</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Medicina &amp; Saúde:</span> diagnósticos, cirurgias e vacinas</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Educação &amp; Subjetividade:</span> novas formas de educar e existir</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-cyan);">
+            <div class="card-header"><span class="card-badge cyan">HORIZONTE CRÍTICO</span></div>
+            <h2 class="card-title">Pontos de Inflexão</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Efeitos da IA na <span class="schema-key">Ciência</span> e na <span class="schema-key">Educação em Ciências</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Possibilidades — e tensões — de uma <span class="schema-key">vida in silico</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Como o pensamento e o saber científico são reconfigurados</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">EIXO INICIAL</span>
+          <span class="callout-text">Tecnologias inteligentes emergem no cotidiano, no estudo, no trabalho e na própria construção do conhecimento científico.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: OBJETIVO ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">OBJETIVO DO TRABALHO</span> • SLIDE 03 / 20 • GABRIEL</span>
+            <h1 class="slide-title">Problematizar o Impacto da IA sobre os Sujeitos da Ciência</h1>
+            <p class="slide-subtitle">O que move o ensaio teórico-analítico de Candido e Loguercio (2023)</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s3-inversao" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">OBJETIVO CENTRAL</span></div>
+            <h2 class="card-title">O Propósito do Artigo</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Revisar</span> a produção recente sobre IA e Automação na Química</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Problematizar</span> os impactos dessas tecnologias sobre os sujeitos científicos na <span class="rel-badge">4ª Revolução Industrial</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Questionar</span> o que acontece quando a IA dobra sujeitos, espaços, sociedade e o ato inato de pensar</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-rose);">
+            <div class="card-header"><span class="card-badge rose">INVERSÃO DE PARADIGMA</span></div>
+            <h2 class="card-title">2007 vs. 2023: O Especialista em Xeque</h2>
+            <div class="quote-box" style="border-left-color: var(--accent-cyan);">
+              “Dificilmente o software irá substituir a inteligência do especialista.” — Stefani et al. (2007)
+            </div>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Virada atual:</span> o artigo demonstra uma <strong>inversão</strong> dessa percepção de época</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Convite crítico:</span> ir além do ufanismo tecnológico e avaliar efeitos éticos e sociais</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">PERGUNTA CENTRAL</span>
+          <span class="callout-text">Quais efeitos a Indústria 4.0 e a Química In Silico produzem sobre nossa sociedade, ciência e subjetividade?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: METODOLOGIA I ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">METODOLOGIA (1/2)</span> • SLIDE 04 / 20 • GABRIEL</span>
+            <h1 class="slide-title">1º Movimento: Pesquisa Exploratória na Plataforma SciELO</h1>
+            <p class="slide-subtitle">Descritores em inglês para maior alcance — e a descoberta da “invisibilidade” da IA na Química</p>
+          </div>
+        </div>
+
+        <div class="grid-asym">
+          <article class="interactive-card" data-modal-id="s4-funil" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">LEVANTAMENTO SCIELO</span></div>
+            <h2 class="card-title">Números da Busca Exploratória</h2>
+            <div class="kpi-row">
+              <div class="kpi-box"><span class="kpi-num" style="color:var(--accent-rose);">1</span><span class="kpi-lbl">IA + Chemistry (2007)</span></div>
+              <div class="kpi-box"><span class="kpi-num">934</span><span class="kpi-lbl">Apenas “AI” (Geral)</span></div>
+              <div class="kpi-box"><span class="kpi-num" style="color:var(--accent-cyan);">139</span><span class="kpi-lbl">Filtro C&amp;T / Química</span></div>
+              <div class="kpi-box"><span class="kpi-num" style="color:var(--accent-emerald);">4</span><span class="kpi-lbl">Visão Crítica Real</span></div>
+            </div>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Dos <span class="schema-key">139 artigos</span> de C&amp;T, a grande maioria apenas exalta benesses da IA</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">3 críticos</span> de Alexandre Quaresma (consciência e intencionalidade)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">1 crítico</span> de Pereira &amp; Botelho (falta do fator humano em carros autônomos)</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-amber);">
+            <div class="card-header"><span class="card-badge amber">ACHADO METODOLÓGICO</span></div>
+            <h2 class="card-title">Por Que a IA “Some” nas Buscas de Química?</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Naturalização:</span> robôs e algoritmos já estão diluídos nos laboratórios sem problematização</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Nomenclatura direta:</span> citados pelo <em>nome do software</em> ou como simples <em>instrumento</em></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Ausência de rótulo:</span> raramente descritos como processos <code>computer-assisted</code></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">CONSEQUÊNCIA</span>
+          <span class="callout-text">A escassez crítica na SciELO exigiu um 2º movimento metodológico: alargar as fontes para formar um “arquivo” discursivo.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: METODOLOGIA II ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">METODOLOGIA (2/2)</span> • SLIDE 05 / 20 • GABRIEL</span>
+            <h1 class="slide-title">2º Movimento: Arquivização Foucaultiana &amp; Marco Teórico</h1>
+            <p class="slide-subtitle">Reordenar fontes heterogêneas como um quebra-cabeça para revelar tensões e paradigmas</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" data-modal-id="s5-arquivo" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">ANÁLISE DO DISCURSO</span></div>
+            <h2 class="card-title">O Enunciado como “Átomo”</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Michel Foucault</span> (<em>A Arqueologia do Saber</em>)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Enunciado está para o discurso como o <span class="rel-badge">átomo</span> para a Química</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Não discrimina origem: sites tech, editais, jornais, IUPAC e artigos</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-cyan);">
+            <div class="card-header"><span class="card-badge cyan">ARQUIVIZAÇÃO (AQUINO)</span></div>
+            <h2 class="card-title">Serial ⇄ Acontecimental</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Serial:</span> somatória de documentos num recorte temporal</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Acontecimental:</span> marcos, revoluções, tratados e disputas</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Remove a saturação do cotidiano para expor jogos de poder</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">MARCO TEÓRICO</span></div>
+            <h2 class="card-title">Diálogo de Perspectivas</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Visão técnico-paradigmática:</span> Gasteiger, Álvarez-Borroto, MIT, Liverpool</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Visão crítico-ética:</span> Paula Sibilia, Foucault, Deleuze e Caruso (UNESCO)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Foco: subjetividade, disciplinamento, controle e neoliberalismo</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">CORPUS</span>
+          <span class="callout-text">Editais públicos + relatórios IUPAC + notícias + periódicos → rede analítica sobre a Indústria 4.0.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: IUPAC & PORTARIA MCTI ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">RESULTADOS (1/4)</span> • SLIDE 06 / 20 • GABRIEL</span>
+            <h1 class="slide-title">Alvorecer da Indústria 4.0: IUPAC &amp; Portaria MCTI nº 5109</h1>
+            <p class="slide-subtitle">Consonância global e nacional convocando a Química a impulsionar a digitalização</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s6-quadro1" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">QUADRO 1 • IUPAC (100 ANOS)</span></div>
+            <h2 class="card-title">Top 10 Tecnologias Emergentes (2019–2020)</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Iniciativa de <span class="schema-key">Javier Garcia-Martinez</span> &amp; <span class="schema-key">F. Gomollón-Bel</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Critério:</span> ponte entre laboratório, protótipo/startups e escala industrial</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">2019:</span> nanopesticidas, baterias estado sólido, MOFs, bioimpressão 3D...</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">2020 (Destaque):</span> <span class="rel-badge">Inteligência Artificial Aplicada à Química</span> e Vacinas de RNA</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">POLÍTICA CIENTÍFICA BRASILEIRA</span></div>
+            <h2 class="card-title">Portaria MCTI nº 5109 (16/08/2021)</h2>
+            <p style="font-size: var(--size-body); color: var(--text-muted);">Prioridades de fomento à pesquisa (2021–2023) — <strong>Tecnologias Habilitadoras</strong> da Indústria 4.0:</p>
+            <div class="chip-cloud" style="margin-top: 6px;">
+              <span class="tech-chip highlight">i. Inteligência Artificial</span>
+              <span class="tech-chip">ii. Internet das Coisas (IoT)</span>
+              <span class="tech-chip">iii. Materiais Avançados</span>
+              <span class="tech-chip">iv. Biotecnologia</span>
+              <span class="tech-chip">v. Nanotecnologia</span>
+            </div>
+            <ul class="schema-list" style="margin-top: 6px;">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Foco: produtos intensivos em conhecimento científico e tecnológico</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">CONSONÂNCIA</span>
+          <span class="callout-text">IUPAC e MCTI convergem ao posicionar a Química + IA como motor estratégico da transformação industrial 4.0.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: HISTÓRIA & DENDRAL ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">RESULTADOS (2/4)</span> • SLIDE 07 / 20 • GABRIEL</span>
+            <h1 class="slide-title">Raízes Históricas: Turing, McCarthy e o Projeto DENDRAL</h1>
+            <p class="slide-subtitle">A presença da Inteligência Artificial na Química remonta à década de 1960</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" style="--card-accent: var(--accent-cyan);">
+            <div class="card-header"><span class="card-badge cyan">1950 • ORIGEM CONCEITUAL</span></div>
+            <h2 class="card-title">Alan Turing</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Artigo: <em>“As Máquinas Podem Pensar?”</em></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Propõe aprendizagem por imitação em campos puramente intelectuais</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">1956 • BATISMO DO CAMPO</span></div>
+            <h2 class="card-title">John McCarthy (Dartmouth)</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Simpósio interdisciplinar em Hanover (EUA)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Algoritmos que simulam raciocínio, identificam padrões e extraem saber</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" data-modal-id="s7-dendral" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">1965 • PIONEIRO NA QUÍMICA</span></div>
+            <h2 class="card-title">Projeto DENDRAL (Stanford)</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Elucidava <span class="schema-key">moléculas orgânicas desconhecidas</span> via espectrometria de massa</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Dados de <span class="rel-badge">1 equipamento</span> vs. arsenal físico-químico tradicional</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Inspirou gerações de softwares químicos (Gasteiger; Pierce &amp; Hohne)</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">MARCO HISTÓRICO</span>
+          <span class="callout-text">Como apontam Pierce e Hohne, a IA “desceu das torres de marfim” para transformar a prática científica cotidiana.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: CIÊNCIA DOS DADOS ==================== -->
+    <section class="slide" data-slide="8">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">RESULTADOS (3/4)</span> • SLIDE 08 / 20 • GABRIEL</span>
+            <h1 class="slide-title">Ciência dos Dados: IA, Machine Learning, Deep Learning, IoT &amp; Big Data</h1>
+            <p class="slide-subtitle">Estrutura conceitual e organizacional das Figuras 1 e 2 do artigo (p. 1033)</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" data-modal-id="s8-figuras" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">FIGURA 1 • VENN</span></div>
+            <h2 class="card-title">Ciência dos Dados (Thrun)</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Química</span> (conhecimento de área)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><strong>+</strong> <span class="schema-key">Ciência da Computação</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><strong>+</strong> <span class="schema-key">Matemática &amp; Estatística</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Termo sugerido por Sebastian Thrun frente ao incômodo do rótulo “IA”</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-cyan);">
+            <div class="card-header"><span class="card-badge cyan">NÍVEL 1 • MACHINE LEARNING</span></div>
+            <h2 class="card-title">3 Modos de Aprendizagem</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Supervisionada:</span> intervenção humana rotula dados (ex.: fotos)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Não Supervisionada:</span> máquina agrupa padrões sozinha</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Por Reforço:</span> aprende por experiência e recompensa positiva</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-violet);">
+            <div class="card-header"><span class="card-badge violet">NÍVEL 2 • DEEP LEARNING</span></div>
+            <h2 class="card-title">Redes Neurais + IoT + Big Data</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Simula sinapses neuronais (<span class="schema-key">input x → output y</span>) sem intervenção</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">IoT</span> coleta dados + <span class="schema-key">Big Data</span> processa (5 Vs)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Ex.: Facebook realiza <span class="rel-badge">4,5 bi traduções/dia</span></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">ROUHIAINEN</span>
+          <span class="callout-text">Habilidades antes humanas (ver, ouvir, entender) → automação industrial: o humano lineariza, a IA escala de forma exponencial.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: COVID-19 & IN SILICO ==================== -->
+    <section class="slide" data-slide="9">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">RESULTADOS (4/4)</span> • SLIDE 09 / 20 • GABRIEL</span>
+            <h1 class="slide-title">O Emblemático Ano de 2019: COVID-19 e Química <em>In Silico</em></h1>
+            <p class="slide-subtitle">Da emergência sanitária global à consolidação da Quimioinformática</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s9-insilico" style="--card-accent: var(--accent-rose);">
+            <div class="card-header"><span class="card-badge rose">PANDEMIA DE COVID-19 (2019+)</span></div>
+            <h2 class="card-title">Aceleração Global por Dados &amp; IA</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Mais de <span class="schema-key">3 milhões de mortes</span> (3,69M no dashboard Johns Hopkins até jun/2020)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Compartilhamento massivo em rede: <span class="schema-key">códigos genéticos</span> e <span class="schema-key">modelagem de proteínas</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Vacinologia + IA:</span> ensaios <em>in silico</em> aceleraram múltiplas vacinas, diagnóstico e terapia</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">CONCEITO &amp; QUIMIOINFORMÁTICA</span></div>
+            <h2 class="card-title"><em>In Vivo</em> × <em>In Vitro</em> × <em>In Silico</em></h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">In silico:</span> simulações e modelagens virtuais em softwares (silício)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Quimioinformática:</span> Química + Computação + Estatística</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">No Brasil:</span> quimiometria, química computacional, dinâmica molecular e <span class="rel-badge">QSAR</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Retrossíntese por IA:</span> softwares planejando rotas sintéticas orgânicas</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">TRANSFORMAÇÃO</span>
+          <span class="callout-text">Atividades antes puramente intelectuais do químico orgânico (como retrossíntese e predição QSAR) já operam in silico.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: ROBÔ-QUÍMICO LIVERPOOL ==================== -->
+    <section class="slide" data-slide="10">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO (1/6)</span> • SLIDE 10 / 20 • GABRIEL</span>
+            <h1 class="slide-title">Automação Laboratorial: Robô-Químico de Liverpool &amp; MIT</h1>
+            <p class="slide-subtitle">A materialização física da IA no fazer diário do laboratório (Burger et al., <em>Nature</em>, 2020)</p>
+          </div>
+        </div>
+
+        <div class="grid-asym">
+          <article class="interactive-card" data-modal-id="s10-robo" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">UNIVERSIDADE DE LIVERPOOL (RU)</span></div>
+            <h2 class="card-title">Plataforma Móvel Autônoma em Laboratório</h2>
+            <div class="kpi-row">
+              <div class="kpi-box"><span class="kpi-num" style="color:var(--accent-indigo);">21h</span><span class="kpi-lbl">Operação/dia (e no escuro!)</span></div>
+              <div class="kpi-box"><span class="kpi-num" style="color:var(--accent-emerald);">100</span><span class="kpi-lbl">Experimentos/dia (16 frascos)</span></div>
+              <div class="kpi-box"><span class="kpi-num" style="color:var(--accent-cyan);">22</span><span class="kpi-lbl">Ensaios → Condição Ideal</span></div>
+            </div>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Fluxo completo:</span> pesa, adiciona líquidos, purga atmosfera inerte, sonica, aplica UV e leva à cromatografia</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Análise multivariada:</span> otimiza pH, efeito iônico e fotocatálise simultaneamente</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-amber);">
+            <div class="card-header"><span class="card-badge amber">NOVO PAPEL DO QUÍMICO</span></div>
+            <h2 class="card-title">De Executor a Programador</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Vantagem fotoquímica:</span> operar no escuro viabiliza reações UV críticas</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">MIT (EUA):</span> braços robotizados executando sínteses orgânicas</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Autonomização crescente:</span> hipóteses simuladas <em>in silico</em> reduzem intervenção humana</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">TRANSIÇÃO → AMANDO</span>
+          <span class="callout-text">No sistema semiautomatizado, o químico-humano torna-se um programador. Como isso impacta outros setores e a ética?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: SUSTENTABILIDADE & MEDICINA ==================== -->
+    <section class="slide" data-slide="11">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO (2/6)</span> • SLIDE 11 / 20 • AMANDO</span>
+            <h1 class="slide-title">IA na Sustentabilidade, Agricultura e Medicina Pública</h1>
+            <p class="slide-subtitle">A expansão do paradigma de dados para além das bancadas químicas</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">QUÍMICA VERDE</span></div>
+            <h2 class="card-title">Processos Sustentáveis</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Leonard et al. (2021):</span> buscar rotas mais eficientes já reduz resíduos intrinsecamente</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Desafio:</span> integrar a IA sistematicamente à indústria verde</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-cyan);">
+            <div class="card-header"><span class="card-badge cyan">AGRICULTURA (RUSSO, 2020)</span></div>
+            <h2 class="card-title">3 Eixos de Mitigação</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Ambiental:</span> menos pesticidas, fertilizantes e poluição hídrica</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Social:</span> suprir falta de conhecimento sobre práticas danosas</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Econômico:</span> gestão de dados, burocracia e lucro produtivo</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" data-modal-id="s11-setores" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">MEDICINA (LOBO / FIOCRUZ)</span></div>
+            <h2 class="card-title">Consultas &amp; Robô Da Vinci</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Tempo médico perdido desmistificando buscas da internet</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Da Vinci (Brasil, 2008+):</span> <span class="rel-badge">+5.000 cirurgias/10 anos</span> vs. ~200/ano humano</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Exige reforma curricular para capacitar em <strong>Big Data</strong></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">CONVERGÊNCIA</span>
+          <span class="callout-text">Da agricultura de precisão à cirurgia robótica, a aquisição massiva de dados redefine currículos e profissões.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: 4 PARADIGMAS & ENG. QUÍMICA ==================== -->
+    <section class="slide" data-slide="12">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO (3/6)</span> • SLIDE 12 / 20 • AMANDO</span>
+            <h1 class="slide-title">Os 4 Paradigmas da Ciência &amp; a Engenharia Química 4.0</h1>
+            <p class="slide-subtitle">Aprendizado indutivo: por que Química e Machine Learning se potencializam</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s12-paradigmas" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">ÁLVAREZ-BORROTO ET AL. (2017)</span></div>
+            <h2 class="card-title">4 Paradigmas da Evolução Científica</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">1.</span><div><span class="schema-key">Empírico-Experimental:</span> observação e ensaio direto</div></li>
+              <li class="schema-item"><span class="schema-arrow">2.</span><div><span class="schema-key">Ciência Teórica (1600+):</span> leis da física, mecânica e termodinâmica</div></li>
+              <li class="schema-item"><span class="schema-arrow">3.</span><div><span class="schema-key">Ciência Computacional (1950+):</span> simulações, modelagem e dinâmica molecular</div></li>
+              <li class="schema-item"><span class="schema-arrow">4.</span><div><span class="schema-key">Ciência dos Dados (2000+):</span> <span class="rel-badge">e-Science, IA, mineração de dados</span></div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">ENGENHARIA QUÍMICA &amp; MEREDIG</span></div>
+            <h2 class="card-title">Da Pré-Ciência à Ciberindústria 4.0</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">3 Momentos:</span> Pré-científico → Operações Unitárias (combustíveis &amp; biomateriais) → <strong>Ciberindústria 4.0</strong></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Ensino urgente:</span> maior peso em <strong>linguagens de programação</strong> e instrumentação</div></li>
+            </ul>
+            <div class="quote-box" style="margin-top: auto;">
+              “Machine learning não vai deslocar os cientistas, mas os cientistas que usam machine learning irão deslocar aqueles que não a usam.” — Meredig (2019)
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">VIRADA CRÍTICA</span>
+          <span class="callout-text">A produtividade exponencial do 4º paradigma é inegável — mas qual é o seu custo ético, humano e social?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: MARCO ÉTICO UNESCO ==================== -->
+    <section class="slide" data-slide="13">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO (4/6)</span> • SLIDE 13 / 20 • AMANDO</span>
+            <h1 class="slide-title">Marco Ético, UNESCO e o Desafio da “Divisão Digital”</h1>
+            <p class="slide-subtitle">Pensar a Inteligência Artificial centrada no sujeito frente às desigualdades estruturais</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" data-modal-id="s13-unesco" style="--card-accent: var(--accent-rose);">
+            <div class="card-header"><span class="card-badge rose">DIVISÃO DIGITAL</span></div>
+            <h2 class="card-title">Desigualdade Potencializada</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Alerta de <span class="schema-key">Marlova Noleto</span> (Diretora da UNESCO no Brasil)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Falta de <span class="schema-key">equipamentos e internet</span> (exposta pela pandemia)</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">(An)alfabetização digital:</span> ausência de domínio real de plataformas</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-amber);">
+            <div class="card-header"><span class="card-badge amber">PROSPECÇÃO DE CARUSO (2021)</span></div>
+            <h2 class="card-title">Profissões em Descarte</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Profissões perdem relevância e entram em <span class="schema-key">descarte acelerado</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Impacto agudo em cursos técnicos e atividades manuais</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Risco de ampliar exclusão socioeconômica</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">PROPOSTA DA UNESCO</span></div>
+            <h2 class="card-title">Educação &amp; Cooperação Ética</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Formação inicial e continuada</span> integrada às novas tecnologias</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Reciclagem e reingresso</span> para trabalhadores deslocados</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Prioridade: reduzir desigualdades com sustentabilidade</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">PONTO DE INFLEXÃO</span>
+          <span class="callout-text">O discurso otimista que vê a IA apenas “facilitando” oculta impactos socioeconômicos, culturais e epistêmicos profundos.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: 4 REVOLUÇÕES & BÔNUS VS ÔNUS ==================== -->
+    <section class="slide" data-slide="14">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO (5/6)</span> • SLIDE 14 / 20 • AMANDO</span>
+            <h1 class="slide-title">Das 4 Revoluções Industriais ao Mundo Pós-Humano</h1>
+            <p class="slide-subtitle">Quando a tecnologia deixa de ser serva do humano e torna-se sua senhoria</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s14-revolucoes" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">VIRADAS HISTÓRICAS</span></div>
+            <h2 class="card-title">As 4 Revoluções Industriais</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">1ª</span><div><span class="schema-key">Vapor (Maquinização):</span> origina indústrias química e elétrica</div></li>
+              <li class="schema-item"><span class="schema-arrow">2ª</span><div><span class="schema-key">Eletricidade (Industrialização):</span> produção em larga escala</div></li>
+              <li class="schema-item"><span class="schema-arrow">3ª</span><div><span class="schema-key">Computador (Era da Informação):</span> automação com <em>controle humano</em></div></li>
+              <li class="schema-item"><span class="schema-arrow">4ª</span><div><span class="schema-key">Indústria 4.0:</span> redução acelerada do humano; <span class="rel-badge">máquinas autônomas</span></div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-rose);">
+            <div class="card-header"><span class="card-badge rose">BÔNUS × ÔNUS</span></div>
+            <h2 class="card-title">Redução de Danos vs. Marginalidade</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow" style="color:var(--accent-emerald);">✓</span><div><span class="schema-key">Bônus:</span> trabalhos perigosos, captura de CO₂, reciclagem de efluentes, água e materiais biodegradáveis</div></li>
+              <li class="schema-item"><span class="schema-arrow" style="color:var(--accent-rose);">✕</span><div><span class="schema-key">Ônus histórico:</span> intoxicação ambiental (ar/água/solo), empobrecimento e adoecimento populacional</div></li>
+              <li class="schema-item"><span class="schema-arrow" style="color:var(--accent-rose);">✕</span><div><span class="schema-key">Efeito atual:</span> tecnologias paliativas que deslocam o humano para as “prateleiras” de um mundo pós-humano</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">HUXLEY &amp; CRÍTICA</span>
+          <span class="callout-text">A cada revolução repete-se a promessa salvacionista de um “admirável mundo novo” — contra isso, o artigo propõe 3 inflexões.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: INFLEXÃO 1 — SUBJETIVIDADES ==================== -->
+    <section class="slide" data-slide="15">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO (6/6)</span> • SLIDE 15 / 20 • AMANDO</span>
+            <h1 class="slide-title">Ponto de Inflexão 1: Subjetividades e o “Tecnossomo”</h1>
+            <p class="slide-subtitle">Corpos obsoletos, upgrade permanente e desejos capturados por algoritmos</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s15-subjetividade" style="--card-accent: var(--accent-violet);">
+            <div class="card-header"><span class="card-badge violet">SIBILIA, LATOUR, STENGERS &amp; SERRES</span></div>
+            <h2 class="card-title">Atualização Tecnológica Permanente</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Fusão contínua entre <span class="schema-key">homem / técnica / instrumento / comunicação</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>O corpo biológico passa a ser visto como <span class="schema-key">obsoleto</span>, exigindo <em>upgrade</em> constante</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">“Tecnossomo”:</span> substitui a lógica do cromossomo biológico como elemento constitutivo do humano tecnológico</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-rose);">
+            <div class="card-header"><span class="card-badge rose">IMPÉRIO DOS ALGORITMOS</span></div>
+            <h2 class="card-title">Captura do Tempo, Espaço e Desejo</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Bernardi &amp; Barbieri (2021):</span> não usar a tecnologia torna obsoleto; uso indiscriminado gera danos graves</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Relação de poder:</span> IA obtém e manipula dados para influenciar escolhas e negócios em plataformas digitais</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Dilema central:</span> frente à máquina, falamos de <em>subserviência, sobrevivência ou potência?</em></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">RETROALIMENTAÇÃO</span>
+          <span class="callout-text">Financiamento de tecnologias → ajustar o corpo ao tecnossomo (estética/desejo) → produção de capital/mercado.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: INFLEXÃO 2 — SOCIEDADES ==================== -->
+    <section class="slide" data-slide="16">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO • INFLEXÃO 2</span> • SLIDE 16 / 20 • AMANDO</span>
+            <h1 class="slide-title">Ponto de Inflexão 2: Sociedade Disciplinar vs. de Controle</h1>
+            <p class="slide-subtitle">Mudanças nas epistemes (Foucault) e a transição pós-2ª Guerra analisada por Gilles Deleuze</p>
+          </div>
+        </div>
+
+        <article class="interactive-card" data-modal-id="s16-deleuze" style="--card-accent: var(--accent-indigo); flex: 1;">
+          <div class="card-header">
+            <span class="card-badge indigo">FOUCAULT &amp; DELEUZE (CONVERSAÇÕES)</span>
+            <span class="card-badge cyan">AS 3 SOCIEDADES E SUAS MÁQUINAS</span>
+          </div>
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Regime Social</th>
+                <th>Mecanismo Dominante</th>
+                <th>Espaços / Forma</th>
+                <th>Tipo de Máquina Associada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Soberania</strong></td>
+                <td>Poder soberano tradicional</td>
+                <td>Território / lei do soberano</td>
+                <td>Máquinas simples ou dinâmicas</td>
+              </tr>
+              <tr>
+                <td><strong>Disciplinar</strong> (séc. XVIII–XX)</td>
+                <td><strong>Confinamento</strong> e vigilância espacial</td>
+                <td>Prisão, hospital, fábrica, escola, família</td>
+                <td>Máquinas energéticas</td>
+              </tr>
+              <tr style="background: #eef2ff;">
+                <td><strong>Controle</strong> (pós-2ª Guerra)</td>
+                <td><strong>Controle contínuo</strong> e comunicação instantânea</td>
+                <td>Hospitais/universidades abertas, empresas (“um gás”)</td>
+                <td><strong>Cibernéticas e computadores</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="quote-box" style="margin-top: auto;">
+            “Não se deve perguntar qual é o regime mais duro, ou mais tolerável, pois é em cada um deles que se enfrentam as liberações e as sujeições.” — Gilles Deleuze
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: INFLEXÃO 3 — NECRODOCÊNCIA ==================== -->
+    <section class="slide" data-slide="17">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">DISCUSSÃO • INFLEXÃO 3</span> • SLIDE 17 / 20 • AMANDO</span>
+            <h1 class="slide-title">Ponto de Inflexão 3: Conhecimentos, (Des)informação e “Necrodocência”</h1>
+            <p class="slide-subtitle">Quando a racionalidade neoliberal e a robotização deslocam o professor às margens</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="interactive-card" style="--card-accent: var(--accent-amber);">
+            <div class="card-header"><span class="card-badge amber">EIXO ECONÔMICO</span></div>
+            <h2 class="card-title">Escola Pública em Crise</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Políticas curriculares, mídia e gestão escolar atravessadas pelo neoliberalismo</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Desestruturação sistemática da Educação Básica pública</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Fragmentação dos sujeitos num eixo puramente econômico</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-rose);">
+            <div class="card-header"><span class="card-badge rose">INTRUSÃO DA IA</span></div>
+            <h2 class="card-title">Robotização do Ensino</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>IA entra como <span class="schema-key">substituta</span> em vez de <em>suporte mediador</em></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Toma o lugar das relações intersubjetivas na aprendizagem</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Conhecimento cada vez mais autonomizado e algoritmizado</div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" data-modal-id="s17-necrodocencia" style="--card-accent: var(--accent-violet);">
+            <div class="card-header"><span class="card-badge violet">SILVA &amp; LOGUERCIO (2021)</span></div>
+            <h2 class="card-title">Política de “Necrodocência”</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Meritocracia</span>, cobrança por desempenho e autorresponsabilização</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Sociedade e educação sistematicamente focadas na <span class="schema-key">(des)informação</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Deslocamento do professor como produtor de conhecimento para as margens</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">ALERTA EDUCACIONAL</span>
+          <span class="callout-text">A discussão da IA na educação precisa enfrentar as políticas de captura e exclusão do sujeito produtor de saber.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: SÍNTESE DOS RESULTADOS ==================== -->
+    <section class="slide" data-slide="18">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">SÍNTESE DOS RESULTADOS</span> • SLIDE 18 / 20 • AMANDO</span>
+            <h1 class="slide-title">O Que a Revisão e a Arquivização Evidenciam?</h1>
+            <p class="slide-subtitle">Consolidação dos quatro achados empírico-teóricos de Candido e Loguercio (2023)</p>
+          </div>
+        </div>
+
+        <div class="grid-4" data-modal-id="s18-sintese">
+          <article class="interactive-card" data-modal-id="s18-sintese" style="--card-accent: var(--accent-cyan);">
+            <span class="card-badge cyan">ACHADO 01</span>
+            <h2 class="card-title">Lacuna Crítica na Química</h2>
+            <p style="font-size:var(--size-body); color:var(--text-secondary); line-height:1.4;">Apenas <strong>1 artigo</strong> (IA+Química) e <strong>4 críticos em 139</strong> na SciELO confirmam a naturalização silenciosa da IA nos laboratórios.</p>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-emerald);">
+            <span class="card-badge">ACHADO 02</span>
+            <h2 class="card-title">Química <em>In Silico</em> Real</h2>
+            <p style="font-size:var(--size-body); color:var(--text-secondary); line-height:1.4;">Do DENDRAL (1965) às vacinas COVID-19, QSAR, retrossíntese e robôs de Liverpool (100 exp/dia), a automação já é fato.</p>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-amber);">
+            <span class="card-badge amber">ACHADO 03</span>
+            <h2 class="card-title">Assimetria &amp; Divisão</h2>
+            <p style="font-size:var(--size-body); color:var(--text-secondary); line-height:1.4;">Ganhos em produtividade e sustentabilidade coexistem com divisão digital (UNESCO) e descarte profissional (Caruso).</p>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-rose);">
+            <span class="card-badge rose">ACHADO 04</span>
+            <h2 class="card-title">3 Inflexões Humanas</h2>
+            <p style="font-size:var(--size-body); color:var(--text-secondary); line-height:1.4;">Subjetividades (<em>tecnossomo</em>), Sociedades (<em>controle</em>) e Educação (<em>necrodocência</em>) exigem resposta urgente.</p>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">SÍNTESE</span>
+          <span class="callout-text">A Química é campo profícuo da Indústria 4.0 — mas sua legitimidade exige debate ético, educacional e regulatório.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 19: CONCLUSÃO ==================== -->
+    <section class="slide" data-slide="19">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">CONCLUSÃO</span> • SLIDE 19 / 20 • AMANDO</span>
+            <h1 class="slide-title">Considerações Finais: Que Ciência e Que Lugar para o Humano?</h1>
+            <p class="slide-subtitle">Da expropriação silenciosa à urgência de pausa reflexiva e regulamentação</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="interactive-card" data-modal-id="s19-conclusao" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">DO IN VITRO AO IN SILICO</span></div>
+            <h2 class="card-title">Rever a Subjetividade Científica</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div>IA e robôs deixaram a ficção científica e constituem nossos modos atuais de existência</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div>Passagem gradual do artesanal/manual (<em>in vitro</em>) às nuvens e plataformas (<em>in silico</em>), com risco de <span class="schema-key">expropriação humana</span></div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Urgência:</span> definir o lugar do humano na Indústria 4.0, na academia e na ciência — <em>que ciência será essa?</em></div></li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" style="--card-accent: var(--accent-indigo);">
+            <div class="card-header"><span class="card-badge indigo">CAMINHOS APONTADOS</span></div>
+            <h2 class="card-title">Amplificar o Debate &amp; Regular a IA</h2>
+            <ul class="schema-list">
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Comunicação &amp; Educação:</span> ampliar debates e respostas temporais frente à velocidade tecnológica</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Teoria Crítica (Ricardo Antunes):</span> pensar novos projetos político-econômicos contra o adoecimento social</div></li>
+              <li class="schema-item"><span class="schema-arrow">→</span><div><span class="schema-key">Pausa Reflexiva (Elon Musk et al., 2023):</span> até grandes incentivadores pedem tempo para <strong>legislação e regulamentação da IA</strong></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-callout">
+          <span class="callout-tag">MENSAGEM FINAL</span>
+          <span class="callout-text">Antes de acelerar cegamente, é preciso tempo para pensar, debater e legislar — recolocando o humano no centro da ciência.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 20: FONTES BIBLIOGRÁFICAS ==================== -->
+    <section class="slide" data-slide="20">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-kicker"><span class="descriptor-tag">FONTES BIBLIOGRÁFICAS</span> • SLIDE 20 / 20 • AMANDO</span>
+            <h1 class="slide-title">Fontes Bibliográficas &amp; Agradecimentos</h1>
+            <p class="slide-subtitle">Referência principal e obras estruturantes utilizadas nesta apresentação (Regra g)</p>
+          </div>
+        </div>
+
+        <div class="grid-asym">
+          <article class="interactive-card" style="--card-accent: var(--accent-emerald);">
+            <div class="card-header"><span class="card-badge">REFERÊNCIAS PRINCIPAIS</span></div>
+            <ul class="ref-list">
+              <li><strong>CANDIDO, J. G.; LOGUERCIO, R. Q.</strong> Haverá espaço para o humano na era da química <em>in silico</em>? <em>Química Nova</em>, v. 46, n. 10, p. 1031–1039, 2023. DOI: 10.21577/0100-4042.20230081.</li>
+              <li><strong>IUPAC.</strong> Top Ten Emerging Technologies in Chemistry (2019–2020). Disponível em: iupac.org/what-we-do/top-ten/.</li>
+              <li><strong>BRASIL. MCTI.</strong> Portaria nº 5.109, de 16 de agosto de 2021 (Prioridades de pesquisa 2021–2023).</li>
+              <li><strong>BURGER, B. et al.</strong> A mobile robotic chemist. <em>Nature</em>, v. 583, p. 237, 2020.</li>
+              <li><strong>SCHLEDER, G. R.; FAZZIO, A.</strong> Ciência dos dados. <em>Rev. Bras. Ensino Fís.</em>, v. 43, e20200407, 2021.</li>
+              <li><strong>GASTEIGER, J.</strong> Chemistry in Times of Artificial Intelligence. <em>ChemPhysChem</em>, v. 21, p. 2233, 2020.</li>
+              <li><strong>ÁLVAREZ-BORROTO, R. et al.</strong> <em>Educación Química</em>, v. 28, p. 196, 2017; <strong>MEREDIG, B.</strong> <em>Chem. Mater.</em>, v. 31, p. 9579, 2019.</li>
+              <li><strong>FOUCAULT, M.</strong> <em>A Arqueologia do Saber</em> (2014); <strong>DELEUZE, G.</strong> <em>Conversações</em> (1992); <strong>SIBILIA, P.</strong> <em>O Homem Pós-Orgânico</em> (2015).</li>
+              <li><strong>CARUSO, L. A. C.</strong> UNESCO (2021); <strong>LOBO, L. C.</strong> <em>Rev. Bras. Educ. Méd.</em> (2018); <strong>RUSSO, I. F. D.</strong> ULisboa (2020); <strong>SILVA, J. O.; LOGUERCIO, R. Q.</strong> ENPEC (2021); <strong>ANTUNES, R.</strong> (2018).</li>
+            </ul>
+          </article>
+
+          <article class="interactive-card" data-modal-id="s20-debate" style="--card-accent: var(--accent-indigo); justify-content: space-between;">
+            <div>
+              <div class="card-header"><span class="card-badge indigo">OBRIGADO!</span></div>
+              <h2 class="card-title" style="margin-top:10px;">Espaço Aberto para Perguntas</h2>
+              <p style="font-size: var(--size-body); color: var(--text-secondary); margin-top: 8px; line-height: 1.45;">
+                Estamos à disposição para esclarecer dúvidas sobre os conceitos, metodologias e reflexões do artigo.
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; padding:16px; border-radius:14px; background:var(--bg-surface-2); border:1px solid var(--border-subtle);">
+              <div style="font-weight:700; color:var(--accent-emerald); font-size:1rem;">IFSULDEMINAS — Campus Poços de Caldas</div>
+              <div style="font-size:1.05rem; font-weight:700; color:var(--text-primary);">Amando Luiz da Cruz &amp; Gabriel De Mello</div>
+              <div style="font-size:0.9rem; color:var(--text-muted);">Bacharelado em Engenharia da Computação • Química Teórica</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       LIGHT-MODE DEEP-DIVE INTERACTIVE MODAL
+       ======================================================================== -->
+  <div class="deep-modal-backdrop" id="deepModalBackdrop" aria-hidden="true">
+    <div class="deep-modal-window" role="dialog" aria-modal="true">
+      <header class="deep-modal-header">
+        <span class="deep-modal-kicker" id="deepModalKicker">APROFUNDAMENTO VISUAL</span>
+        <h2 class="deep-modal-title" id="deepModalTitle">Título</h2>
+      </header>
+      <div class="deep-modal-body" id="deepModalBody"></div>
+    </div>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const syncBus = new QuimicaSyncBus("projector");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const ribbonStepsContainer = document.getElementById("ribbonStepsContainer");
+      const ribbonSlideCounter = document.getElementById("ribbonSlideCounter");
+      const ribbonProgressBar = document.getElementById("ribbonProgressBar");
+      const standbyOverlay = document.getElementById("standbyOverlay");
+
+      const deepModalBackdrop = document.getElementById("deepModalBackdrop");
+      const deepModalKicker = document.getElementById("deepModalKicker");
+      const deepModalTitle = document.getElementById("deepModalTitle");
+      const deepModalBody = document.getElementById("deepModalBody");
+      const projectorFsBtn = document.getElementById("projectorFsBtn");
+
+      const projGeneralTimerBox = document.getElementById("projGeneralTimerBox");
+      const projGeneralTime = document.getElementById("projGeneralTime");
+      const projSpeakerTimerBox = document.getElementById("projSpeakerTimerBox");
+      const projSpeakerLabel = document.getElementById("projSpeakerLabel");
+      const projSpeakerTime = document.getElementById("projSpeakerTime");
+      const projTipsCard = document.getElementById("projTipsCard");
+      const projTipsNodeTitle = document.getElementById("projTipsNodeTitle");
+      const projPredTotal = document.getElementById("projPredTotal");
+      const projTipsList = document.getElementById("projTipsList");
+      const projPacingCue = document.getElementById("projPacingCue");
+
+      // Build Top 7-Descriptor Section Ribbon
+      ribbonStepsContainer.innerHTML = SECTION_DESCRIPTORS.map((d) =>
+        `<span class="ribbon-step-pill" data-desc="${d.key}">${d.label}</span>`
+      ).join("");
+
+      // Auto-hide fullscreen helper
+      let fsTimeout = null;
+      document.addEventListener("mousemove", () => {
+        projectorFsBtn.classList.add("visible");
+        clearTimeout(fsTimeout);
+        fsTimeout = setTimeout(() => projectorFsBtn.classList.remove("visible"), 2200);
+      });
+
+      projectorFsBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      function formatSec(sec) {
+        const isNeg = sec < 0;
+        const abs = Math.abs(sec);
+        const mins = Math.floor(abs / 60);
+        const rem = abs % 60;
+        return `${isNeg ? "-" : ""}${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function renderProjectorState(state) {
+        if (!state) return;
+
+        // 1. Font Scale (Light Mode ONLY)
+        document.documentElement.style.setProperty("--font-scale", state.fontScale || 1.0);
+
+        // 2. Standby Overlay
+        standbyOverlay.classList.toggle("active", Boolean(state.standbyMode));
+
+        // 3. Active Slide (0..19)
+        const targetIdx = Math.min(Math.max(0, state.slideIndex || 0), slides.length - 1);
+        const slideNum = targetIdx + 1;
+        slides.forEach((slide, idx) => {
+          slide.classList.remove("active", "prev-slide");
+          if (idx === targetIdx) slide.classList.add("active");
+          else if (idx < targetIdx) slide.classList.add("prev-slide");
+        });
+
+        // 4. Top Section Progress Ribbon
+        const sInfo = SLIDE_SPEAKER_DATA[slideNum];
+        const activeDescIdx = SECTION_DESCRIPTORS.findIndex((d) => d.key === sInfo.descriptorKey);
+        ribbonStepsContainer.querySelectorAll(".ribbon-step-pill").forEach((pill, i) => {
+          pill.classList.toggle("active", i === activeDescIdx);
+          pill.classList.toggle("passed", i < activeDescIdx);
+        });
+        ribbonSlideCounter.textContent = `SLIDE ${String(slideNum).padStart(2, "0")} / ${slides.length}`;
+        ribbonProgressBar.style.width = `${Math.round((slideNum / slides.length) * 100)}%`;
+
+        // 5. Remote Card Spotlight
+        document.querySelectorAll(".interactive-card").forEach((card) => {
+          const cid = card.getAttribute("data-modal-id");
+          card.classList.toggle("is-spotlight", Boolean(state.spotlightCardId && cid === state.spotlightCardId));
+        });
+
+        // 6. Active Interactive Modal & Sub-tab
+        if (state.activeModalId && INTERACTIVE_MODALS[state.activeModalId]) {
+          const data = INTERACTIVE_MODALS[state.activeModalId];
+          deepModalKicker.textContent = data.kicker;
+          deepModalTitle.textContent = data.title;
+
+          const tabs = data.tabs || [];
+          const safeIdx = Math.min(Math.max(0, state.activeModalTabIdx || 0), tabs.length - 1);
+
+          let tabsHtml = "";
+          if (tabs.length > 1) {
+            tabsHtml = `<div class="modal-tabs-bar">`;
+            tabs.forEach((t, i) => {
+              tabsHtml += `<div class="modal-tab-btn ${i === safeIdx ? "active" : ""}">${t.label}</div>`;
+            });
+            tabsHtml += `</div>`;
+          }
+
+          deepModalBody.innerHTML = tabsHtml + `<div class="modal-interactive-stage">${tabs[safeIdx] ? tabs[safeIdx].html : ""}</div>`;
+          deepModalBackdrop.classList.add("open");
+        } else {
+          deepModalBackdrop.classList.remove("open");
+        }
+
+        // 7. Right-Corner Dual Timers & Tips
+        const phase = SPEAKER_PHASES[state.speakerPhase || "gabriel"] || SPEAKER_PHASES.gabriel;
+        const currNode = PRESENTATION_LINKED_LIST.getNode(state.linearNodeIndex || 0);
+
+        projGeneralTime.textContent = formatSec(state.generalElapsedSec || 0);
+        projGeneralTimerBox.className = `proj-timer-box state-${state.generalColor || "green"}`;
+
+        projSpeakerLabel.textContent = `${phase.shortName} ↘`;
+        const remSec = state.speakerRemainingSec !== undefined ? state.speakerRemainingSec : phase.budgetSec;
+        projSpeakerTime.textContent = formatSec(remSec);
+        projSpeakerTimerBox.className = `proj-timer-box state-${state.speakerColor || "green"}`;
+
+        if (state.showProjectorTips === false) {
+          projTipsCard.classList.add("hidden");
+        } else {
+          projTipsCard.classList.remove("hidden");
+          projTipsNodeTitle.textContent = `💡 ${currNode.shortLabel}`;
+          projPredTotal.textContent = `Prev ~${state.predictedTotalText || "14:00"}`;
+          projTipsList.innerHTML = (currNode.tips || []).map((t) => `<li>${t}</li>`).join("");
+          const dotIcon = state.speakerColor === "red" ? "🔴" : state.speakerColor === "yellow" ? "🟡" : "🟢";
+          projPacingCue.textContent = `${dotIcon} ${state.pacingAdvice || "Ritmo ideal"}`;
+        }
+      }
+
+      // Bonus standalone keyboard support on PC if presenter presses arrows directly on laptop
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          const curr = PRESENTATION_LINKED_LIST.getNode(syncBus.state.linearNodeIndex || 0);
+          if (curr && curr.next) {
+            syncBus.updateState({
+              linearNodeIndex: curr.next.index,
+              slideIndex: curr.next.slideIndex,
+              activeModalId: curr.next.modalId,
+              activeModalTabIdx: curr.next.tabIdx,
+              standbyMode: false
+            });
+          }
+        } else if (e.key === "ArrowLeft") {
+          const curr = PRESENTATION_LINKED_LIST.getNode(syncBus.state.linearNodeIndex || 0);
+          if (curr && curr.prev) {
+            syncBus.updateState({
+              linearNodeIndex: curr.prev.index,
+              slideIndex: curr.prev.slideIndex,
+              activeModalId: curr.prev.modalId,
+              activeModalTabIdx: curr.prev.tabIdx,
+              standbyMode: false
+            });
+          }
+        } else if (e.key === "Escape" && syncBus.state.activeModalId) {
+          syncBus.updateState({ activeModalId: null });
+        }
+      });
+
+      renderProjectorState(syncBus.state);
+      syncBus.onStateChange((newState) => renderProjectorState(newState));
+    });
+  </script>
+</body>
+</html>

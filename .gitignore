@@ -1,0 +1,6 @@
+android-app/build/
+android-app/assets/
+__pycache__/
+*.pyc
+*.idsig
+.DS_Store

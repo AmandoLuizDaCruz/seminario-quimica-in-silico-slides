@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 310" width="260" height="310" role="img" aria-label="Instituto Federal Sul de Minas Gerais - Campus Poços de Caldas">
+  <!-- Official Instituto Federal 4x3 Modular Emblem -->
+  <g transform="translate(76, 12)">
+    <!-- Row 1 -->
+    <circle cx="17" cy="17" r="15.5" fill="#d92626"/>
+    <rect x="39" y="2" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <rect x="76" y="2" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <!-- Row 2 -->
+    <rect x="2" y="39" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <rect x="39" y="39" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <!-- Row 3 -->
+    <rect x="2" y="76" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <rect x="39" y="76" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <rect x="76" y="76" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <!-- Row 4 -->
+    <rect x="2" y="113" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+    <rect x="39" y="113" width="30" height="30" rx="5.5" fill="#2f9e41"/>
+  </g>
+  <!-- Typography matching IFSULDEMINAS Campus Poços de Caldas -->
+  <text x="130" y="182" text-anchor="middle" font-family="Tahoma, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="800" fill="#111827" letter-spacing="0.5">INSTITUTO</text>
+  <text x="130" y="209" text-anchor="middle" font-family="Tahoma, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="800" fill="#111827" letter-spacing="1.2">FEDERAL</text>
+  <text x="130" y="234" text-anchor="middle" font-family="Tahoma, 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="600" fill="#1f2937">Sul de Minas Gerais</text>
+  <line x1="28" y1="248" x2="232" y2="248" stroke="#2f9e41" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="130" y="272" text-anchor="middle" font-family="Tahoma, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="500" fill="#374151">Campus</text>
+  <text x="130" y="295" text-anchor="middle" font-family="Tahoma, 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="600" fill="#374151">Poços de Caldas</text>
+</svg>

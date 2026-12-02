@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Química In Silico Controle — IFSULDEMINAS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mobile-app.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ======================================================================
+         1. COMPACT LIGHT TOP HEADER BAR (58px)
+         Left: LAN URL Status Chip | Right: 2 Smart Timers (Geral + Apresentador)
+         ====================================================================== -->
+    <header class="app-topbar">
+      <button class="lan-chip" id="topLanChipBtn" title="Toque para ver o Link da Rede Local, QR Code e IPs">
+        <span class="status-dot" id="topLanDot"></span>
+        <span id="topLanText">192.168.0.100:8080</span>
+      </button>
+
+      <div class="top-timers-group">
+        <div class="mini-timer-pill state-green" id="ctrlGeneralTimerPill" title="Timer Geral Crescente">
+          <span class="t-lbl">GERAL</span>
+          <span id="ctrlGeneralTime">00:00</span>
+        </div>
+
+        <div class="mini-timer-pill state-green" id="ctrlSpeakerTimerPill" title="Timer Decrescente do Apresentador Atual">
+          <span class="t-lbl" id="ctrlSpeakerPhaseLabel">GABRIEL</span>
+          <span id="ctrlSpeakerTime">07:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. NATIVELY SCROLLABLE MAIN WORKSPACE (4 Minimalist Light Views)
+         ====================================================================== -->
+    <main class="app-scroll-main" id="appScrollMain">
+
+      <!-- VIEW 1: CONTROLE & GRÁFICOS -->
+      <section class="tab-view active" id="viewControl">
+
+        <!-- Automatic Speaker Handoff Confirmation Alert -->
+        <div class="handoff-alert-card" id="handoffConfirmBanner" style="display: none;">
+          <div class="m-row-between">
+            <span class="m-badge amber">🔔 TROCA DE APRESENTADOR</span>
+            <button class="m-btn" id="bannerDismissBtn" style="min-height: 30px; padding: 4px 10px; font-size: 0.74rem;">Depois</button>
+          </div>
+          <div id="handoffBannerTitle" style="font-size: 0.98rem; font-weight: 700; color: var(--text-main);">
+            Confirmar entrada de Amando Luiz (07:00)
+          </div>
+          <button class="m-btn emerald" id="bannerConfirmBtn" style="width: 100%;">
+            ✅ Confirmar Troca e Reiniciar Timer
+          </button>
+        </div>
+
+        <!-- Hero Status Card -->
+        <div class="m-card hero-state-card">
+          <div class="m-row-between">
+            <span class="m-badge emerald" id="heroSlideBadge">SLIDE 01 / 20</span>
+            <span class="m-badge indigo" id="liveSpeakerBadge">🎙️ Gabriel De Mello</span>
+          </div>
+
+          <div class="m-row-between" style="margin-top: -4px;">
+            <span class="m-badge" id="heroDescriptorBadge">📋 Capa Institucional</span>
+            <button class="m-btn" id="quickStandbyBtn" style="min-height: 30px; padding: 3px 10px; font-size: 0.74rem;" title="Ativar/Desativar Tela de Espera no Projetor">
+              ⏸ Espera OFF
+            </button>
+          </div>
+
+          <h1 class="m-title-lg" id="liveSlideTitle">
+            Slide 01: Capa Oficial — IFSULDEMINAS Poços de Caldas
+          </h1>
+
+          <!-- Predictive Pacing Pill -->
+          <div class="pacing-pill" id="livePacingBanner">
+            <span id="livePacingText">🟢 Ritmo ideal • Aguardando início</span>
+            <span id="ctrlPredictedTotal" style="opacity: 0.85;">Prev ~14:00</span>
+          </div>
+
+          <!-- Quick Speaker Confirmation & Timer Pause/Reset -->
+          <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 7px; padding-top: 2px;">
+            <button class="m-btn emerald" id="quickConfirmPhaseBtn" style="font-size: 0.83rem; padding: 9px 11px;">
+              ✅ Iniciar: Gabriel (07:00)
+            </button>
+            <button class="m-btn" id="timerPauseResumeBtn" style="min-width: 44px; padding: 0 10px;" title="Pausar/Retomar">⏸</button>
+            <button class="m-btn" id="timerResetAllBtn" style="min-width: 44px; padding: 0 10px;" title="Zerar Timers">↺</button>
+          </div>
+        </div>
+
+        <!-- Active Projector Window Status & Close Button -->
+        <div class="m-row-between" style="padding: 2px 2px 0;">
+          <span class="m-section-label">JANELAS SVG &amp; DESTAQUE DESTE SLIDE</span>
+          <button class="m-btn rose" id="closeRemoteModalBtn" style="display: none; min-height: 32px; padding: 5px 11px; font-size: 0.76rem;">
+            ✕ Fechar Janela
+          </button>
+        </div>
+
+        <div id="triggersGridContainer" style="display: flex; flex-direction: column; gap: 9px;"></div>
+
+      </section>
+
+      <!-- VIEW 2: ROTEIRO, DICAS & BANCO DE PERGUNTAS DA BANCA -->
+      <section class="tab-view" id="viewScript">
+
+        <div class="m-card">
+          <div class="m-row-between">
+            <span class="m-badge indigo" id="notesSpeakerName">🎙️ Gabriel De Mello</span>
+            <span class="m-badge amber" id="notesTargetTime">⏱️ Meta: 0 min 30 s</span>
+          </div>
+          <p id="notesObjective" style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.45;"></p>
+        </div>
+
+        <span class="m-section-label">💡 DICAS DO NÓ ATUAL (VISÍVEIS NO CANTO DO PC)</span>
+        <div id="nodeSpecificTipsList" style="display: flex; flex-direction: column; gap: 7px;"></div>
+
+        <span class="m-section-label" style="margin-top: 4px;">🎙️ O QUE FALAR NESTE SLIDE (COM NATURALIDADE)</span>
+        <div id="notesBulletsList" style="display: flex; flex-direction: column; gap: 9px;"></div>
+
+        <span class="m-section-label" style="margin-top: 8px;">❓ BANCO DE DEFESA — PERGUNTAS PROVÁVEIS DO PROFESSOR</span>
+        <div id="qaBankContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+      </section>
+
+      <!-- VIEW 3: 20 SLIDES, ETAPAS & LISTA DUPLAMENTE ENCADEADA -->
+      <section class="tab-view" id="viewSlides">
+
+        <span class="m-section-label">CONFIRMAR TROCA DE APRESENTADOR (REINICIA DECRESCENTE)</span>
+        <div class="phase-grid-3" id="phaseButtonsGrid">
+          <button class="phase-select-btn" data-confirm-phase="gabriel">
+            <span>1. Gabriel De Mello</span>
+            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--brand-emerald);">Slides 01–10 • 07:00</span>
+          </button>
+          <button class="phase-select-btn" data-confirm-phase="amando">
+            <span>2. Amando Luiz da Cruz</span>
+            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--brand-indigo);">Slides 11–20 • 07:00</span>
+          </button>
+          <button class="phase-select-btn" data-confirm-phase="perguntas">
+            <span>3. Perguntas &amp; Debate</span>
+            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--brand-amber);">Defesa Oral • 04:00</span>
+          </button>
+        </div>
+
+        <span class="m-section-label" style="margin-top: 4px;">PULAR DIRETO PARA QUALQUER UM DOS 20 SLIDES</span>
+        <div id="slidesListContainer" style="display: flex; flex-direction: column; gap: 7px;"></div>
+
+        <span class="m-section-label" style="margin-top: 6px;">LISTA DUPLAMENTE ENCADEADA (TODOS OS 37 NÓS)</span>
+        <div id="linkedNodesFullList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+
+      </section>
+
+      <!-- VIEW 4: REDE WI-FI (LINK + QR CODE) & CONTROLES REMOTOS (TEMA CLARO FIXO) -->
+      <section class="tab-view" id="viewNetwork">
+
+        <div class="m-card" style="border-color: var(--border-active);">
+          <div class="m-row-between">
+            <span class="m-badge emerald">📡 SERVIDOR LOCAL EMBARCADO</span>
+            <span class="m-badge indigo" id="netClientsBadge">0 PCs Conectados</span>
+          </div>
+
+          <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.44;">
+            Conecte o celular e o PC da sala no mesmo Wi-Fi (ou ligue o <strong>Hotspot</strong> do celular) e abra este endereço no navegador do PC:
+          </p>
+
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 13px; border-radius: 12px; background: var(--bg-card-elevated); border: 1.5px solid var(--brand-emerald);">
+            <div id="lanQrContainer"></div>
+            <div id="lanPrimaryUrlText" style="font-family: var(--font-mono); font-size: 1.12rem; font-weight: 800; color: var(--brand-emerald); user-select: all; word-break: break-all; text-align: center;">
+              http://192.168.0.100:8080
+            </div>
+          </div>
+
+          <button class="m-btn primary" id="copyLanUrlBtn" style="width: 100%;">
+            📋 Copiar Link do Projetor
+          </button>
+
+          <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 2px;">
+            <span class="m-section-label">TODOS OS IPs DETECTADOS NO APARELHO:</span>
+            <div id="allDetectedUrlsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+          </div>
+        </div>
+
+        <span class="m-section-label">CONTROLES REMOTOS DA TELA DO PC (PROJETOR — TEMA CLARO)</span>
+        <div class="m-card">
+          <div class="m-row-between">
+            <div>
+              <div style="font-weight: 700; font-size: 0.92rem;">Tela de Espera (Standby)</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Exibir capa limpa institucional antes de começar</div>
+            </div>
+            <button class="m-btn" id="remoteStandbyToggleBtn">⏸ Espera OFF</button>
+          </div>
+
+          <div class="m-row-between" style="padding-top: 10px; border-top: 1px solid var(--border-hairline);">
+            <div>
+              <div style="font-weight: 700; font-size: 0.92rem;">Dicas no Canto Direito</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Mostrar lembretes curtos abaixo dos timers</div>
+            </div>
+            <button class="m-btn" id="remoteTipsToggleBtn">💡 Dicas ON</button>
+          </div>
+
+          <div class="m-row-between" style="padding-top: 10px; border-top: 1px solid var(--border-hairline);">
+            <div>
+              <div style="font-weight: 700; font-size: 0.92rem;">Escala da Fonte Tahoma no PC</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim);">Ajustar legibilidade para o projetor</div>
+            </div>
+            <div style="display: flex; gap: 7px;">
+              <button class="m-btn" id="remoteFontDecBtn" style="min-width: 48px;">A-</button>
+              <button class="m-btn" id="remoteFontIncBtn" style="min-width: 48px;">A+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="m-card">
+          <span class="m-section-label">💡 ATALHO DE ERGONOMIA NO ANDROID</span>
+          <p style="font-size: 0.86rem; color: var(--text-sub); line-height: 1.45;">
+            Use os botões físicos de <strong>Volume +</strong> e <strong>Volume -</strong> na lateral do celular para avançar ou voltar pelos 37 nós da apresentação sem precisar olhar para a tela!
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         3. PERSISTENT LIGHT BOTTOM THUMB DOCK
+         ====================================================================== -->
+    <footer class="app-bottom-dock">
+      <div class="linear-thumb-bar">
+        <button class="thumb-step-btn" id="linearPrevNodeBtn">
+          <span>⬅ Ant.</span>
+        </button>
+
+        <div class="current-node-center" id="centerNodeInfoBtn" title="Toque para ver os 20 slides e 37 nós">
+          <span class="cn-counter" id="liveNodeIndexLabel">NÓ 01 / 37</span>
+          <span class="cn-label" id="bottomNodeShortLabel">S01 • Capa Oficial</span>
+        </div>
+
+        <button class="thumb-step-btn next-primary" id="linearNextNodeBtn">
+          <span>Avançar ➡</span>
+        </button>
+      </div>
+
+      <nav class="bottom-nav-tabs" id="bottomNavTabs">
+        <button class="b-tab-btn active" data-tab-target="viewControl">
+          <span class="b-icon">🎛️</span>
+          <span>Controle</span>
+        </button>
+        <button class="b-tab-btn" data-tab-target="viewScript">
+          <span class="b-icon">🎙️</span>
+          <span>Roteiro</span>
+        </button>
+        <button class="b-tab-btn" data-tab-target="viewSlides">
+          <span class="b-icon">🗂️</span>
+          <span>20 Slides</span>
+        </button>
+        <button class="b-tab-btn" data-tab-target="viewNetwork">
+          <span class="b-icon">📡</span>
+          <span>Rede &amp; Tela</span>
+        </button>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Química In Silico App Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="hexGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- Squircle Background -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)"/>
+  <!-- Subtle Silicon Circuit Grid Lines -->
+  <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M126 112 L126 168 L178 198"/>
+    <path d="M386 112 L386 168 L334 198"/>
+    <path d="M126 400 L126 344 L178 314"/>
+    <path d="M386 400 L386 344 L334 314"/>
+    <line x1="256" y1="68" x2="256" y2="122"/>
+    <line x1="256" y1="390" x2="256" y2="444"/>
+  </g>
+  <!-- Outer Circuit Terminal Dots -->
+  <g fill="#a7f3d0">
+    <circle cx="126" cy="108" r="10"/>
+    <circle cx="386" cy="108" r="10"/>
+    <circle cx="126" cy="404" r="10"/>
+    <circle cx="386" cy="404" r="10"/>
+    <circle cx="256" cy="68" r="10"/>
+    <circle cx="256" cy="444" r="10"/>
+  </g>
+  <!-- Main Benzene / Silicon Hexagonal Molecular Ring -->
+  <g filter="url(#softShadow)">
+    <polygon points="256,124 370,190 370,322 256,388 142,322 142,190"
+             fill="#ffffff" fill-opacity="0.14" stroke="url(#hexGlow)" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Inner Aromatic Resonance / Neural Ring -->
+    <polygon points="256,162 337,209 337,303 256,350 175,303 175,209"
+             fill="none" stroke="#a7f3d0" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
+    <!-- Neural Cross Connections -->
+    <g stroke="#ffffff" stroke-opacity="0.72" stroke-width="6" stroke-linecap="round">
+      <line x1="256" y1="256" x2="256" y2="124"/>
+      <line x1="256" y1="256" x2="370" y2="190"/>
+      <line x1="256" y1="256" x2="370" y2="322"/>
+      <line x1="256" y1="256" x2="256" y2="388"/>
+      <line x1="256" y1="256" x2="142" y2="322"/>
+      <line x1="256" y1="256" x2="142" y2="190"/>
+    </g>
+    <!-- 6 Molecular Vertex Nodes -->
+    <circle cx="256" cy="124" r="22" fill="#ffffff"/>
+    <circle cx="370" cy="190" r="22" fill="#ffffff"/>
+    <circle cx="370" cy="322" r="22" fill="#ffffff"/>
+    <circle cx="256" cy="388" r="22" fill="#ffffff"/>
+    <circle cx="142" cy="322" r="22" fill="#ffffff"/>
+    <circle cx="142" cy="190" r="22" fill="#ffffff"/>
+    <!-- Vertex Inner Accent Cores -->
+    <circle cx="256" cy="124" r="9" fill="#059669"/>
+    <circle cx="370" cy="190" r="9" fill="#0d9488"/>
+    <circle cx="370" cy="322" r="9" fill="#4338ca"/>
+    <circle cx="256" cy="388" r="9" fill="#4338ca"/>
+    <circle cx="142" cy="322" r="9" fill="#0d9488"/>
+    <circle cx="142" cy="190" r="9" fill="#059669"/>
+    <!-- Central AI / Silicon Core ("Si") -->
+    <circle cx="256" cy="256" r="56" fill="#ffffff"/>
+    <circle cx="256" cy="256" r="46" fill="url(#bgGrad)"/>
+    <text x="256" y="274" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="48" font-weight="800" fill="#ffffff">Si</text>
+  </g>
+</svg>
