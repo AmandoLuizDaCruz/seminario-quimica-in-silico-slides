@@ -6,10 +6,13 @@
 </p>
 
 📲 **Download Direto do Aplicativo Android (`.apk` com Ícone Customizado + Servidor LAN):**  
-👉 **[Baixar `QuimicaInSilicoController.apk`](./QuimicaInSilicoController.apk)** *(Servidor HTTP + SSE local embutido no celular • Tema Claro Daylight Crisp)*
+👉 **[Baixar `QuimicaInSilicoController.apk` (Release v1.0.0)](https://github.com/AmandoLuizDaCruz/seminario-quimica-in-silico-slides/releases/download/v1.0.0/QuimicaInSilicoController.apk)** *(Servidor HTTP + SSE local embutido no celular • Tema Claro Daylight Crisp)*
 
 📊 **Download Direto do PowerPoint Oficial para Entrega no Google Sala de Aula (`.pptx`):**  
-👉 **[Baixar `Seminario_Quimica_In_Silico_IFSULDEMINAS.pptx`](./Seminario_Quimica_In_Silico_IFSULDEMINAS.pptx)** *(20 slides • 100% fonte Tahoma • Capa modelo IFSULDEMINAS • Notas de apresentação inclusas)*
+👉 **[Baixar `Seminario_Quimica_In_Silico_IFSULDEMINAS.pptx` (Release v1.0.0)](https://github.com/AmandoLuizDaCruz/seminario-quimica-in-silico-slides/releases/download/v1.0.0/Seminario_Quimica_In_Silico_IFSULDEMINAS.pptx)** *(20 slides • 100% fonte Tahoma • Capa modelo IFSULDEMINAS • Notas de apresentação inclusas)*
+
+🏷️ **Página de Releases:**  
+👉 **[Ver Release `v1.0.0`](https://github.com/AmandoLuizDaCruz/seminario-quimica-in-silico-slides/releases/tag/v1.0.0)**
 
 🌐 **Acesso Online (GitHub Pages):**  
 👉 **[Painel Mestre Mobile (`index.html`)](https://amandoluizdacruz.github.io/seminario-quimica-in-silico-slides/)** • **[Tela do Projetor (`projetor.html`)](https://amandoluizdacruz.github.io/seminario-quimica-in-silico-slides/projetor.html)**
